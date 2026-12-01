@@ -1,0 +1,35 @@
+name: restaurant-controlado-prod
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: production
+    restart: unless-stopped
+    env_file:
+      - .env
+    command:
+      - sh
+      - -ec
+      - |
+        : "$${APP_KEY:?Configura APP_KEY}" "$${DB_PASSWORD:?Configura DB_PASSWORD}"
+        exec php-fpm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - storage:/var/www/html/storage
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${HTTP_PORT:-80}:80"
+
+volumes:
+  storage:
