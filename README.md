@@ -29,6 +29,8 @@ En los siguientes arranques basta con `docker compose up -d`. El código se mont
 
 ## Producción con MySQL en el servidor
 
+Para preparar la máquina por primera vez, sigue la [guía de configuración de MySQL en producción](docs/mysql-produccion.md).
+
 El Compose de producción construye dos imágenes con el código de la versión desplegada. Nginx publica HTTP en el puerto 80 y PHP-FPM ejecuta Laravel. Las sesiones y los archivos de Laravel persisten en un volumen. Los contenedores se pueden construir y arrancar antes de instalar MySQL.
 
 Desde la raíz del proyecto, prepara el archivo privado de configuración:
@@ -55,4 +57,4 @@ Aplica el esquema cuando la base esté disponible:
 docker compose exec app php artisan migrate --force
 ```
 
-Si cambias las variables, vuelve a ejecutar el comando de arranque para que Compose recree los servicios afectados. Para ofrecer HTTPS, termina TLS en un proxy delante de Nginx y ajusta `APP_URL` a la URL pública.
+Si cambias las variables, vuelve a ejecutar el comando de arranque para que Compose recree los servicios afectados. El despliegue de [Restaurant Controlado](https://restaurant.retornio.com/) usa Cloudflare Tunnel. En esa máquina, conserva los valores del túnel y su directorio de credenciales indicados en [AGENTS.md](AGENTS.md#https-con-cloudflare-tunnel).
